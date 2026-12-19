@@ -365,7 +365,9 @@
     /* ===== 盲盒卡片（3D 翻转 + 摇晃蓄力 + 炫彩旋转边框） ===== */
     .box-stage {
       perspective: 1400px;
-      min-height: 158px;
+      -webkit-perspective: 1400px;
+      min-height: 176px;
+      height: 176px;
       opacity: 0;
       transform: translateY(20px) scale(0.94);
       animation: boxDropIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -373,11 +375,11 @@
     }
 
     @media (min-width: 768px) {
-      .box-stage { min-height: 235px; }
+      .box-stage { min-height: 235px; height: 235px; }
     }
 
     @keyframes boxDropIn {
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 1; transform: none; }
     }
 
     .box-stage.is-shaking .box-tilt {
@@ -397,8 +399,8 @@
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       transition: transform 0.16s ease-out;
-      will-change: transform;
     }
 
     .box-inner {
@@ -406,12 +408,14 @@
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       transition: transform 0.78s cubic-bezier(0.2, 0.95, 0.25, 1.06);
       border-radius: 20px;
     }
 
     .box-stage.is-flipped .box-inner {
       transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
     }
 
     .box-face {
@@ -427,7 +431,10 @@
 
     /* 正面：100% 保密未拆封态 */
     .box-front {
-      position: relative;
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
+      opacity: 1;
+      pointer-events: auto;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -438,7 +445,12 @@
         linear-gradient(155deg, rgba(16, 24, 48, 0.94) 0%, rgba(8, 12, 26, 0.98) 100%);
       border: 1.5px solid rgba(148, 163, 184, 0.22);
       box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.18s ease 0.22s;
+    }
+
+    .box-stage.is-flipped .box-front {
+      opacity: 0;
+      pointer-events: none;
     }
 
     @media (min-width: 768px) {
@@ -660,7 +672,10 @@
 
     /* 背面：已解锁潮玩图鉴卡 */
     .box-back {
-      transform: rotateY(180deg);
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
+      opacity: 0;
+      pointer-events: none;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -671,6 +686,12 @@
         linear-gradient(160deg, rgba(15, 24, 48, 0.96) 0%, rgba(8, 12, 26, 0.98) 100%);
       border: 1.5px solid rgba(52, 211, 153, 0.55);
       box-shadow: 0 20px 46px -18px rgba(16, 185, 129, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: opacity 0.18s ease 0.22s;
+    }
+
+    .box-stage.is-flipped .box-back {
+      opacity: 1;
+      pointer-events: auto;
     }
 
     @media (min-width: 768px) {
