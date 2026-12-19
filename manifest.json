@@ -1,0 +1,17 @@
+{
+  "name": "2026 年度收获盲盒",
+  "short_name": "2026 收获盲盒",
+  "description": "2026 年度个人收获互动盲盒 · 手机直投大屏版",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#040711",
+  "theme_color": "#040711",
+  "icons": [
+    {
+      "src": "./media/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
